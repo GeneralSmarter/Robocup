@@ -10,10 +10,10 @@ Servo leftMotor;
 Servo rightMotor;
 
 float path[][2] = {
-  {1.00, 0.00}
-  {2.00, 1.00}
-  {3.00, 1.00}
-  {1.00, 0.00}
+  {1.00, 0.00},
+  {2.00, 1.00},
+  {3.00, 1.00},
+  {0.00, 0.00}
 };
 
 const int NUM_POINTS = sizeof(path) / sizeof(path[0]);
@@ -278,8 +278,9 @@ void driveDistanceWithHeading(float distanceMetres, float targetHeadingDeg) {
   lastTime = millis();
 
   while (true) {
-    long leftCount = LEFT_ENCODER_SIGN * leftRawCount;
-    long rightCount = RIGHT_ENCODER_SIGN * rightRawCount;
+    long leftCount;
+    long rightCount;
+    readEncoderCounts(leftCount, rightCount);
     long avgTicks = (leftCount + rightCount) / 2;
 
     if (avgTicks >= targetTicks) {
@@ -303,8 +304,7 @@ void driveDistanceWithHeading(float distanceMetres, float targetHeadingDeg) {
     if (now - lastTime >= 100) {
       float dt = (now - lastTime) / 1000.0;
 
-      leftCount = LEFT_ENCODER_SIGN * leftRawCount;
-      rightCount = RIGHT_ENCODER_SIGN * rightRawCount;
+      readEncoderCounts(leftCount, rightCount);
       avgTicks = (leftCount + rightCount) / 2;
 
       long dLeft = leftCount - lastLeftCount;
@@ -443,8 +443,9 @@ void turnAngle(float relativeTurnDeg) {
 // Odometry
 // =====================
 void updateOdometry() {
-  long leftCount = LEFT_ENCODER_SIGN * leftRawCount;
-  long rightCount = RIGHT_ENCODER_SIGN * rightRawCount;
+  long leftCount;
+  long rightCount;
+  readEncoderCounts(leftCount, rightCount);
 
   long dLeftTicks = leftCount - lastOdomLeftCount;
   long dRightTicks = rightCount - lastOdomRightCount;
@@ -586,6 +587,19 @@ void resetEncodersAndPID() {
 
   lastLeftError = 0;
   lastRightError = 0;
+}
+
+void readEncoderCounts(long &leftCount, long &rightCount) {
+  long leftRaw;
+  long rightRaw;
+
+  noInterrupts();
+  leftRaw = leftRawCount;
+  rightRaw = rightRawCount;
+  interrupts();
+
+  leftCount = LEFT_ENCODER_SIGN * leftRaw;
+  rightCount = RIGHT_ENCODER_SIGN * rightRaw;
 }
 
 void printPose() {

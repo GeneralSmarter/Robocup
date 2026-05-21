@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robocup Arena Waypoint Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="arena-panel">
+      <div class="topbar">
+        <div>
+          <h1>Robocup Arena Waypoint Planner</h1>
+          <p>4.9 m x 2.4 m, origin at top-left, heading 0 deg to the right.</p>
+        </div>
+        <div id="modeBadge" class="mode-badge">Edit Field Mode</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="arenaCanvas" width="980" height="480" aria-label="Robocup arena planner canvas"></canvas>
+      </div>
+
+      <div class="warnings">
+        <div class="warnings-title">Warnings</div>
+        <ul id="warningsList"></ul>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <section class="panel">
+        <div class="mode-switch">
+          <button id="editModeBtn" class="active" type="button">Edit Field</button>
+          <button id="waypointModeBtn" type="button">Waypoint</button>
+        </div>
+        <label class="field-row">
+          <span>Safety margin (m)</span>
+          <input id="safetyMarginInput" type="number" min="0" step="0.01" value="0.20">
+        </label>
+      </section>
+
+      <section id="editPanel" class="panel">
+        <h2>Edit Field</h2>
+        <div class="button-grid">
+          <button id="addRedBtn" type="button">Add red weight</button>
+          <button id="addGreenBtn" type="button">Add green weight</button>
+          <button id="addWallBtn" type="button">Add wall</button>
+          <button id="deleteSelectedBtn" type="button">Delete selected</button>
+          <button id="clearWeightsBtn" type="button">Clear weights</button>
+          <button id="clearWallsBtn" type="button">Clear walls</button>
+        </div>
+        <button id="confirmFieldBtn" class="primary full" type="button">Confirm field setup</button>
+        <div id="selectedObjectEditor" class="editor-block empty">Select an object to edit its values.</div>
+      </section>
+
+      <section id="waypointPanel" class="panel hidden">
+        <h2>Waypoints</h2>
+        <div class="button-grid">
+          <button id="addWaypointToolBtn" type="button">Click to add waypoint</button>
+          <button id="snapWaypointBtn" type="button">Snap selected to weight</button>
+          <button id="generateWeightsBtn" type="button">Generate from green weights</button>
+          <button id="deleteWaypointBtn" type="button">Delete waypoint</button>
+          <button id="clearWaypointsBtn" type="button">Clear waypoints</button>
+          <button id="returnEditBtn" type="button">Return to field edit</button>
+        </div>
+        <div class="segments">
+          <div class="small-title">Path segments</div>
+          <div id="segmentList"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>x</th>
+                <th>y</th>
+                <th>action</th>
+                <th>label</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="waypointTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel export-panel">
+        <h2>Export</h2>
+        <div class="button-grid">
+          <button id="exportWaypointBtn" type="button">Export waypoint Arduino code</button>
+          <button id="exportLegacyBtn" type="button">Export legacy float array</button>
+          <button id="copyExportBtn" type="button">Copy output</button>
+        </div>
+        <textarea id="exportText" spellcheck="false" aria-label="Copyable export output"></textarea>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
